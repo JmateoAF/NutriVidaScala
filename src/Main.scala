@@ -1,16 +1,17 @@
+// REALIZADO POR: JOSTIN AUCANCELA Y JOSÉ TENESACA
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import javax.swing.{SwingUtilities, UIManager}
+
+import controlador.Sesion
+import modelo.Repositorio
+import vista.VentanaPrincipal
+
 object Main {
   def main(args: Array[String]): Unit = {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    (1 to 5).map(println)
+    try UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName)
+    catch case _: Exception => ()  // si no se puede aplicar el aspecto del sistema, se usa el predeterminado
 
-    for (i <- 1 to 5) {
-      //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-      // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-      println(s"i = $i")
-    }
-  }
+      val sesion = new Sesion(new Repositorio())  // carga lo guardado en la ejecución anterior
+      SwingUtilities.invokeLater(() => new VentanaPrincipal(sesion).setVisible(true))
 }
 
